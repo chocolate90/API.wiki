@@ -122,8 +122,10 @@ public class StrMain {
 		
 		String result3 = str3.substring(7); // 매개값을 1개 주면 앞 문자열을 절삭
 		System.out.println(result3); // 4567890
-		
-		String result4 = str3.substring(7, str3.length()); // 매개값을 2개 주면 첫번째매개값 이상~ 두번째 매개값 미만 추출 
+	
+	        // 매개값을 2개 주면 첫번째매개값 이상~ 두번째 매개값 미만 추출 
+		String result4 = str3.substring(7, str3.length()); 
+     
 		System.out.println(result4); // 4567890
 
 		// toUpperCase, toLowerCase

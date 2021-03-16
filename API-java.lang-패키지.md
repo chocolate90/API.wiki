@@ -172,3 +172,119 @@ public class StrMain {
 }
 
 ```
+
+#### StringBuffer
+
+* String 클래스는 아주 많이 쓰이고 좋은 기능들을 많이 가지고 있지만   
+메모리를 과소비 한다는 문제점이 있다.
+* String 객체는 처음 초디화된 데이터에 변화가 생기면 기존 객체를 재활용 하지 않고   
+새로운 객체를 생성한다.
+* StringBuffer는 String 클래스의 단점인 새로운 객체를 생성하는 문제로 인해   
+속도가 느려지는 현상이 발생하기 때문에 이 문제를 해결하기 위한 개선된 클래스이다.
+
+#### StringBuffer 클래스의 주요 메서드
+
+1. append(): 기존 문자열의 뒤에 문자열을 추가한다.
+2. insert(): 특정 위치에 문자열을 추가한다.
+3. delete(): 문자열을 삭제한다.
+4. deleteCharAt(): 특정 인덱스의 문자 하나를 삭제한다.
+5. replace(): 문자열의 일부분을 다른 문자열로 대체한다.
+6. setCharAt(): 문자열에서 주어진 index의 문자를 다른 문자로 대체한다.
+7. toString(): StringBuffer 객체의 값을 문자열로 반환한다.
+8. reverse(): 문자열을 거꾸로 뒤집는다.
+
+```
+package api.lang.sb;
+
+public class StringBufferEx {
+
+	public static void main(String[] args) {
+		
+		String str = new String("java ");
+		
+		StringBuffer sb = new StringBuffer("java ");
+		
+		
+		// 차이점
+		
+		str = str + "program"; //문자열 변경 (새롭게 문자열 생성)
+		sb.append("program"); // 문자열 변경(1개의 객체를 재활용)
+		
+		System.out.println(str);
+		System.out.println(sb); // java program
+		
+		// 문자열 추가
+		sb.append(" study");
+		System.out.println(sb); // java program study
+		
+		// 문자열 중간에 추가
+		
+		sb.insert(12, "ming");
+		System.out.println(sb); // java programming study
+		
+		// 문자열 삭제
+		
+		sb.delete(5, 17);
+		System.out.println(sb); // java study
+		
+		// 문자열 변경
+		
+		sb.replace(5, 10, "book");
+		System.out.println(sb); // java book
+		
+		// 문자열 거꾸로 reverse
+		
+		sb.reverse();
+		System.out.println(sb); // koob avaj
+		
+		// String형태로 변경
+		String s = sb.toString();
+		System.out.println(s); // koob avaj
+	}
+}
+
+```
+
+#### Math
+
+* Math 클래스는 수학 계산에 사용할 수 있는 메서드들을 제공한다.
+* Math 클래스가 제공하는 메서드는 모두 정적 메서드이므로 Math. 으로 바로 사용 가능하다.
+
+#### Math 클래스의 주요 메서드
+
+1. abs(): 절대값을 구한다.
+2. ceil(): 올림값을 구한다.
+3. floor(): 내림값을 구한다.
+4. max(): 수를 비교하여 최대값을 구한다.
+5. min(): 수를 비교하여 최소값을 구한다.
+6. random(): 랜덤값을 구한다. (0.0 <= 값 < 1.0)
+7. rint(): 현재 수에서 가까운 정수를 실수형태로 구한다.
+8. round(): 반올림값을 구한다.
+
+```
+package api.lang.sb;
+
+public class MathEx {
+
+	public static void main(String[] args) {
+		
+		// Math는 전부 static 메서드 클래스.이름 빠르게 접근
+		double d = Math.random();
+		System.out.println(d); // 0.0~1.0미만 랜덤값
+		
+		double d1 = Math.ceil(1.1); // 올림
+		System.out.println(d1); // 2
+		
+		double d2 = Math.floor(1.1); // 내림
+		System.out.println(d2); // 1
+		
+		double d4 = Math.round(1.1); // 반올림
+		System.out.println(d4); // 1
+		
+		int max = Math.max(1, 3);
+		System.out.println("큰 수:" + max); // 큰수: 3
+		
+	}
+}
+
+```

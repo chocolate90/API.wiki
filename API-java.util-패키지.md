@@ -67,3 +67,57 @@ public class ArrayEx {
 }
 
 ```
+
+#### Date 클래스
+
+* date 클래스는 날짜를 표현하는 클래스이다.
+* 객체 간에 날짜 정보를 주고 받을 때 사용한다.
+* date 객체를 기본 생성자로 생성하면 컴퓨터의 혀재 날짜를 읽어 객체로 만든다.
+* date 클래스의 toString() 메서드는 영문으로 된 날짜를 문자열로 리턴하는데   
+만약 특정 문자열 포맷으로 얻고 싶다면 SimpleDateFormat 클래스를 이용한다.
+
+#### SimpleDateFormat
+
+* SimpleDateFormat 클래스는 날짜를 원하는 형식으로 표현하기 위한 클래스이다.   
+java.text 패키지에 구성되어 있는 API다.
+* 패턴을 사용하여 생성자의 매개값으로 표현형식을 지정하여 객체를 생성한 후   
+format() 메서드를 호출하여 패턴이 적용된 문자열을 얻을 수 있다.
+
+```
+package api.util.date;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+public class DateEx {
+
+	public static void main(String[] args) {
+		
+		// 날짜 클래스
+		Date date = new Date(); // import 유틸 패키지
+		
+		// 날짜 포멧클래스
+		/*
+		 * MM - 월
+		 * mm - 분
+		 * 
+		 * HH - 24시 형식으로
+		 * hh - 12시 형식으로
+		 */
+		
+		SimpleDateFormat sim = new SimpleDateFormat("yyyy년 MM월 dd일 hh시  mm분 ss초");
+		String result = sim.format(date);
+		
+		System.out.println(result);
+		
+		sim = new SimpleDateFormat("yyyyMMdd");
+		
+		String result1 = sim.format(date);
+		
+		System.out.println(result1);
+		
+	}
+}
+
+```
+

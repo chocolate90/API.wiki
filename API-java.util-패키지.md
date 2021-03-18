@@ -120,4 +120,93 @@ public class DateEx {
 }
 
 ```
+#### Random 클래스
 
+* random 클래스는 난수를 얻어내기 위한 다양한 메서드를 제공하며   
+Math클래스의 random보다 다양한 난수값을 얻을 수 있게 해준다.
+
+* Random 클래스의 주요 메서드
+
+1. nextBoolen(): boolean 타입의 난수를 리턴(true or false)
+2. nextDouble(): double 타입의 난수를 리턴 (0.0 <= ~ < 1.0)
+3. nextInt(): int 타입의 난수를 리턴 (int 범위)
+4. nextInt(int n): int 타입의 난수를 리턴(0 <= ~ < n)
+
+```
+package api.util.random;
+
+import java.util.Random;
+
+public class RandomEx {
+
+	public static void main(String[] args) {
+		
+		Random ran = new Random();
+		
+		double r1 = ran.nextDouble();
+		
+		System.out.println(r1); // 0~1미만의 랜덤수
+		
+		int r2 = ran.nextInt();
+		
+		System.out.println(r2); // 정수범위 랜덤
+		
+		int r3 = ran.nextInt(10); // 0~10미만
+		
+		System.out.println(r3);
+		
+		int r4 = ran.nextInt(10) + 1;
+		
+		System.out.println(r4); // 1~10
+		
+		
+	}
+}
+
+```
+
+#### Token 클래스
+
+```
+package api.util.token;
+
+import java.util.StringTokenizer;
+
+public class TokenEx {
+
+	public static void main(String[] args) {
+
+		String str = "오늘 날씨는 맑고, 매우 추워용";
+		String str1 = "2021/03/17";
+
+		StringTokenizer token = new StringTokenizer(str); // 공백을 기준으로 자름
+
+		System.out.println("잘린 토큰의 개수: " + token.countTokens());
+
+//		System.out.println(token.nextToken());
+//		System.out.println(token.nextToken());
+//		System.out.println(token.nextToken());
+//		System.out.println(token.nextToken());
+//		System.out.println(token.nextToken());
+//		System.out.println(token.nextToken());
+
+
+		while(token.hasMoreTokens()) { // 다음 토큰이 있다면 T, 없다면 F
+			System.out.println(token.nextToken());
+
+		}
+
+		System.out.println("---------------------------------------");
+
+		StringTokenizer token2 = new StringTokenizer(str1, "/");
+
+		System.out.println("잘린 토큰의 개수:" + token2.countTokens());
+		
+		while(token2.hasMoreTokens()) { // 다음 토큰이 있다면 T, 없다면 F
+			System.out.println(token2.nextToken());
+
+		}
+	}
+}
+
+```
